@@ -12,6 +12,10 @@
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=ch.aarven/aarven">Official MCP Registry</a>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/connectors/ch.aarven/aarven"><img src="https://glama.ai/mcp/connectors/ch.aarven/aarven/badges/score.svg" alt="Aarven MCP connector"></a>
+</p>
+
 ---
 
 [Aarven](https://aarven.ch) is a Swiss double-entry accounting system (CHF, Swiss SME chart of accounts,
