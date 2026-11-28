@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aarven": {
+      "type": "http",
+      "url": "https://aarven.ch/mcp"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "aarven",
+  "version": "0.12.0",
+  "description": "Schweizer Buchhaltung in Claude: Bilanz, Erfolgsrechnung, MWST-Abrechnung und Buchungsentwürfe direkt aus Aarven (OAuth-Login).",
+  "author": { "name": "itstep GmbH", "email": "info@aarven.ch" },
+  "homepage": "https://aarven.ch/mcp-server",
+  "keywords": ["accounting", "buchhaltung", "switzerland", "mwst", "vat", "mcp"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "aarven",
+  "version": "0.12.0",
+  "description": "Swiss accounting (Aarven): balance sheet, P&L, VAT returns and draft bookings via MCP with OAuth login.",
+  "mcpServers": {
+    "aarven": {
+      "httpUrl": "https://aarven.ch/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

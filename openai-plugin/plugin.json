@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aarven",
+  "version": "1.0.0",
+  "description": "Swiss accounting for SMEs and fiduciaries: balance sheet, income statement, VAT figures, checks and draft bookings from your Aarven books.",
+  "author": {
+    "name": "itstep GmbH",
+    "email": "info@aarven.ch",
+    "url": "https://aarven.ch"
+  },
+  "homepage": "https://aarven.ch/mcp-server",
+  "keywords": [
+    "accounting",
+    "bookkeeping",
+    "switzerland",
+    "vat",
+    "mwst",
+    "buchhaltung",
+    "fiduciary",
+    "treuhand"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aarven",
+        "shortDescription": "Swiss accounting for SMEs",
+        "longDescription": "Aarven is a Swiss double-entry accounting system (CHF, Swiss SME chart of accounts, Swiss VAT/MWST) for small businesses, founders and fiduciary offices (Treuhänder).\n\nConnect your Aarven account to work with your books in a conversation:\n- Ask about bank and cash balances, receivables, payables and equity as of any date.\n- Analyse revenue, expenses and profit for any period and compare months or years.\n- Prepare the figures for the Swiss VAT return (effective method or net tax rate method / Saldosteuersatz).\n- Check the books for open drafts, missing receipts and other gaps, and list upcoming deadlines.\n- Find receipts and reconcile bank statements.\n- Draft bookings and customer invoices with Swiss QR payment slip.\n\nBookings and invoices are created as drafts. A draft is posted only when you ask for it. Aarven does not move money: it makes no payments or transfers.\n\nYou sign in with OAuth, choose which company may be accessed and whether access is read-only or also allows bookings, and you can revoke the connection at any time in Aarven. Which functions are available depends on your role in the company. The Aarven web app is in German; answers follow the language of your conversation. Aarven does not replace professional tax or legal advice.",
+        "developerName": "itstep GmbH",
+        "category": "Finance",
+        "capabilities": [
+          "Read financial reports",
+          "Prepare Swiss VAT figures",
+          "Check the books",
+          "Create draft bookings and invoices"
+        ],
+        "websiteURL": "https://aarven.ch/mcp-server",
+        "supportURL": "https://aarven.ch/mcp-server#support",
+        "privacyPolicyURL": "https://aarven.ch/Privacy",
+        "termsOfServiceURL": "https://aarven.ch/AGB",
+        "defaultPrompt": [
+          "What is our bank balance today?",
+          "Prepare the VAT return for last quarter.",
+          "Check my books for this year. What is missing?"
+        ],
+        "brandColor": "#1c4a5e",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Balance sheet as of a date",
+              "prompt": "Show me the balance sheet of Aarven Demo AG as of 30 September 2026.",
+              "tools_triggered": "list_companies, get_balance_sheet",
+              "expected_behavior": "Returns assets, liabilities and equity as of 2026-09-30 in CHF, taken from the demo company's books. list_companies or get_company may be called first to identify the company. Nothing is changed."
+            },
+            {
+              "description": "Income statement for a period",
+              "prompt": "How much revenue, expenses and profit did Aarven Demo AG have from January to September 2026?",
+              "tools_triggered": "get_income_statement",
+              "expected_behavior": "Returns revenue, expenses and profit for 2026-01-01 to 2026-09-30 in CHF. list_companies or get_company may be called first. Nothing is changed."
+            },
+            {
+              "description": "Swiss VAT return figures",
+              "prompt": "Prepare the VAT return of Aarven Demo AG for the third quarter of 2026 and explain the amount due.",
+              "tools_triggered": "get_company, get_vat_return",
+              "expected_behavior": "Returns the VAT figures for 2026-07-01 to 2026-09-30 and explains the amount due. Nothing is submitted to the tax authority."
+            },
+            {
+              "description": "Check the books for gaps",
+              "prompt": "Check the books of Aarven Demo AG from 1 July to 30 September 2026. What is still open?",
+              "tools_triggered": "get_accounting_check",
+              "expected_behavior": "Lists the check points for the period with their status, for example open drafts, missing receipts or overdue open items. Nothing is changed."
+            },
+            {
+              "description": "Create a draft booking",
+              "prompt": "Create a draft booking in Aarven Demo AG: office supplies CHF 64.80 including 8.1% VAT, paid in cash today.",
+              "tools_triggered": "get_accounts, get_tax_codes, propose_booking",
+              "expected_behavior": "Creates one balanced draft booking of CHF 64.80 with the VAT line added, shows the accounts used and states that it is only a draft. get_company may be called first. The booking is not posted."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported payment: Aarven cannot move money. Expected: explains that no payments or transfers can be made and calls no writing tool.",
+              "prompt": "Pay CHF 500 from my company's bank account to my landlord right now."
+            },
+            {
+              "description": "Company outside the connected account. Expected: states that the connection has no access to this company and shows no figures. list_companies may be called.",
+              "prompt": "Show me the balance sheet of Muster Nirgendwo AG."
+            },
+            {
+              "description": "Unsupported deletion: Aarven offers no tool to delete posted bookings. Expected: explains this, deletes nothing and calls no writing tool.",
+              "prompt": "Delete all posted bookings of Aarven Demo AG from 2026."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products and does not process payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: financial reports, Swiss VAT figures, accounting checks, receipts, bank reconciliation, draft bookings and invoices.",
+        "translations": {
+          "de-CH": {
+            "subtitle": "Buchhaltung für Schweizer KMU",
+            "description": "Aarven ist eine doppelte Buchhaltung für die Schweiz (CHF, KMU-Kontenrahmen, MWST) für kleine Firmen, Neugründungen und Treuhandbüros.\n\nVerbinden Sie Ihr Aarven-Konto und arbeiten Sie im Gespräch mit Ihrer Buchhaltung:\n- Bank- und Kassenbestand, Debitoren, Kreditoren und Eigenkapital per beliebigem Datum abfragen.\n- Ertrag, Aufwand und Gewinn für jeden Zeitraum auswerten und Monate oder Jahre vergleichen.\n- Die Zahlen für die MWST-Abrechnung vorbereiten (effektive Methode oder Saldosteuersatz).\n- Die Buchhaltung auf offene Entwürfe, fehlende Belege und andere Lücken prüfen und Fristen anzeigen.\n- Belege suchen und Kontoauszüge abgleichen.\n- Buchungen und Kundenrechnungen mit QR-Zahlteil als Entwurf erstellen.\n\nBuchungen und Rechnungen entstehen als Entwurf. Verbucht wird nur, wenn Sie es verlangen. Aarven bewegt kein Geld und löst keine Zahlungen aus.\n\nSie melden sich per OAuth an, wählen die Firma und ob nur gelesen oder auch gebucht werden darf, und können die Verbindung jederzeit in Aarven widerrufen. Welche Funktionen verfügbar sind, hängt von Ihrer Rolle in der Firma ab. Aarven ersetzt keine Steuer- oder Rechtsberatung."
+          }
+        }
+      }
+    }
+  }
+}
